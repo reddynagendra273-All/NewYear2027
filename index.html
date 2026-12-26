@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ font-family:Arial,sans-serif;
+ color:white;
+ text-align:center;
+ background:radial-gradient(circle at top,#263b75,#080d22 65%);
+ overflow-x:hidden;
+}
+header{padding:65px 15px 30px}
+h1{
+ color:#fff1a8;
+ font-size:clamp(35px,7vw,65px);
+ text-shadow:0 0 20px gold;
+}
+.year{
+ font-size:clamp(85px,17vw,150px);
+ font-weight:900;
+ background:linear-gradient(#fff5b5,#ffbd30,#bd6500);
+ background-clip:text;
+ color:transparent;
+ filter:drop-shadow(0 8px 12px #000);
+}
+p{font-size:18px;line-height:1.6}
+button{
+ border:0;border-radius:30px;padding:14px 24px;
+ font-size:16px;font-weight:bold;cursor:pointer;
+ margin:8px;background:linear-gradient(45deg,#ffca45,#fff0a5);
+ color:#251400;transition:.25s;
+}
+button:hover{transform:scale(1.07);box-shadow:0 0 20px gold}
+#celebrationPanel{
+ display:none;
+ max-width:650px;margin:25px auto;padding:25px;
+ border:1px solid #ffdb75;border-radius:25px;
+ background:rgba(12,20,48,.93);
+ box-shadow:0 0 35px #d99c36;
+}
+.features{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:12px;margin-top:20px;
+}
+.features button{
+ min-height:75px;background:linear-gradient(135deg,#fff0b0,#eaa52b);
+}
+#message{color:#ffe6a0;min-height:35px}
+input{
+ padding:13px;border-radius:20px;border:1px solid gold;
+ font-size:16px;width:80%;max-width:300px;text-align:center;
+}
+#card{
+ display:none;background:#fff3ca;color:#482900;
+ border-radius:20px;padding:22px;margin:18px auto;
+ max-width:400px;
+}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
+footer{padding:30px;color:#aaa;font-size:13px}
+</style>
+</head>
+
+<body>
+<canvas id="effects"></canvas>
+
+<header>
+ <h1>HAPPY NEW YEAR</h1>
+ <div class="year">2027</div>
+ <p>May your new year be filled with happiness,<br>
+ love, success and beautiful memories!</p>
+ <button onclick="openCelebration()">🎉 CELEBRATE NOW 🎉</button>
+</header>
+
+<section id="celebrationPanel">
+ <h2>🎊 Welcome to the Celebration! 🎊</h2>
+ <p>Choose your favourite celebration experience.</p>
+
+ <div class="features">
+  <button onclick="grandFireworks()">🎆 Grand Fireworks</button>
+  <button onclick="confettiBlast()">🎊 Confetti Blast</button>
+  <button onclick="toggleMusic()" id="musicBtn">🎵 Play Celebration Music</button>
+  <button onclick="showCountdown()">⏳ New Year Countdown</button>
+  <button onclick="makeCard()">💌 Create Greeting Card</button>
+  <button onclick="shareWish()">❤️ Share Your Wishes</button>
+ </div>
+
+ <div id="message"></div>
+
+ <div id="countdown" style="font-size:22px;color:#ffe28b"></div>
+
+ <div id="card">
+  <h2>🎉 Happy New Year 2027! 🎉</h2>
+  <p id="cardText">Wishing you joy, love and success!</p>
+  <button onclick="shareCard()">Share Greeting</button>
+ </div>
+
+ <div id="cardForm" style="margin-top:20px;display:none">
+  <p>Enter your name to create your greeting:</p>
+  <input id="visitorName" placeholder="Enter your name">
+  <br>
+  <button onclick="createCard()">Create My Card</button>
+ </div>
+</section>
+
+<footer>✨ Made with love to welcome 2027 ✨</footer>
+
+<script>
+const canvas=document.getElementById("effects");
+const ctx=canvas.getContext("2d");
+let particles=[];
+let musicOn=false;
+let audioCtx=null;
+let musicTimer=null;
+
+function resize(){
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+}
+resize();
+window.addEventListener("resize",resize);
+
+function burst(x,y,count=90){
+ for(let i=0;i<count;i++){
+  const angle=Math.random()*Math.PI*2;
+  const speed=Math.random()*6+2;
+  particles.push({
+   x,y,
+   vx:Math.cos(angle)*speed,
+   vy:Math.sin(angle)*speed,
+   life:100,
+   color:`hsl(${Math.random()*360},100%,65%)`,
+   size:Math.random()*4+2
+  });
+ }
+}
+
+function animate(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ particles.forEach((p,i)=>{
+  p.x+=p.vx;p.y+=p.vy;
+  p.vy+=0.035;p.life--;
+  ctx.globalAlpha=Math.max(0,p.life/100);
+  ctx.fillStyle=p.color;
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+  ctx.fill();
+  if(p.life<=0)particles.splice(i,1);
+ });
+ ctx.globalAlpha=1;
+ requestAnimationFrame(animate);
+}
+animate();
+
+function grandFireworks(){
+ for(let i=0;i<8;i++){
+  setTimeout(()=>{
+   burst(Math.random()*canvas.width,
+         Math.random()*canvas.height*.65,120);
+  },i*350);
+ }
+ document.getElementById("message").textContent=
+ "🎆 Enjoy the spectacular fireworks!";
+}
+
+function confettiBlast(){
+ for(let i=0;i<12;i++){
+  setTimeout(()=>{
+   burst(Math.random()*canvas.width,
+         Math.random()*canvas.height,65);
+  },i*120);
+ }
+ document.getElementById("message").textContent=
+ "🎊 Let the party begin!";
+}
+
+function openCelebration(){
+ document.getElementById("celebrationPanel").style.display="block";
+ grandFireworks();
+ document.getElementById("celebrationPanel").scrollIntoView({
+  behavior:"smooth",block:"center"
+ });
+}
+
+function toggleMusic(){
+ const btn=document.getElementById("musicBtn");
+
+ if(musicOn){
+  clearInterval(musicTimer);
+  musicOn=false;
+  btn.textContent="🎵 Play Celebration Music";
+  return;
+ }
+
+ const AudioContext=window.AudioContext||window.webkitAudioContext;
+ if(!AudioContext){
+  alert("Your browser does not support audio.");
+  return;
+ }
+ audioCtx=audioCtx||new AudioContext();
+ audioCtx.resume();
+ musicOn=true;
+ btn.textContent="🔇 Stop Celebration Music";
+
+ // Original little electronic celebration melody
+ const notes=[523,659,784,1046,784,659,880,1046];
+ let index=0;
+
+ function playNote(){
+  if(!musicOn)return;
+  const osc=audioCtx.createOscillator();
+  const gain=audioCtx.createGain();
+  osc.type="sine";
+  osc.frequency.value=notes[index%notes.length];
+  gain.gain.setValueAtTime(.12,audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.35);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime+.36);
+  index++;
+ }
+ playNote();
+ musicTimer=setInterval(playNote,400);
+}
+
+function showCountdown(){
+ const target=new Date("January 1, 2027 00:00:00").getTime();
+ const box=document.getElementById("countdown");
+
+ function update(){
+  const distance=target-Date.now();
+  if(distance<=0){
+   box.textContent="🎉 HAPPY NEW YEAR 2027! 🎉";
+   return;
+  }
+  const days=Math.floor(distance/86400000);
+  const hours=Math.floor(distance%86400000/3600000);
+  const mins=Math.floor(distance%3600000/60000);
+  const secs=Math.floor(distance%60000/1000);
+  box.textContent=`${days} Days ${hours} Hours ${mins} Minutes ${secs} Seconds`;
+ }
+ update();
+ if(window.countdownTimer)clearInterval(window.countdownTimer);
+ window.countdownTimer=setInterval(update,1000);
+}
+
+function makeCard(){
+ document.getElementById("cardForm").style.display="block";
+ document.getElementById("card").style.display="none";
+}
+
+function createCard(){
+ const name=document.getElementById("visitorName").value.trim();
+ if(!name){
+  alert("Please enter your name!");
+  return;
+ }
+ document.getElementById("cardText").textContent=
+ `Dear friends and family, ${name} wishes you a wonderful 2027 filled with happiness, love and success!`;
+ document.getElementById("card").style.display="block";
+ document.getElementById("message").textContent=
+ "💌 Your personalized greeting card is ready!";
+}
+
+async function shareWish(){
+ const text="🎉 Happy New Year 2027! Wishing you happiness, love and success!";
+ if(navigator.share){
+  try{await navigator.share({title:"Happy New Year 2027",text});}
+  catch(e){}
+ }else{
+  await copyText(text);
+  alert("Your New Year wish has been copied!");
+ }
+}
+
+async function shareCard(){
+ const text=document.getElementById("cardText").textContent+
+ " 🎉 Happy New Year 2027!";
+ if(navigator.share){
+  try{await navigator.share({title:"My New Year Card",text});}
+  catch(e){}
+ }else{
+  await copyText(text);
+  alert("Greeting copied! You can paste it into a message.");
+ }
+}
+
+async function copyText(text){
+ try{
+  await navigator.clipboard.writeText(text);
+ }catch(e){
+  const area=document.createElement("textarea");
+  area.value=text;
+  document.body.appendChild(area);
+  area.select();
+  document.execCommand("copy");
+  area.remove();
+ }
+}
+</script>
+</body>
+</html>
