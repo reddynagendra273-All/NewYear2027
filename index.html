@@ -3,563 +3,486 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Happy New Year 2027 🎉</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d24">
+<meta name="description" content="Celebrate New Year 2027 with wishes, games, surprises and fireworks!">
+<title>Happy New Year 2027 ✨</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#ffd76a;--pink:#ff6b9d;--cyan:#72e7ff;--panel:rgba(255,255,255,.09);--text:#f7f8ff}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
- font-family:Arial,sans-serif;color:white;text-align:center;
- min-height:100vh;overflow-x:hidden;
- background:radial-gradient(circle at top,#263f7c,#080d22 75%);
-}
-header{padding:65px 15px 45px}
-h1{font-size:clamp(35px,7vw,65px);color:#fff0a5;
- text-shadow:0 0 20px gold,0 0 40px orange;animation:glow 2s infinite alternate}
-@keyframes glow{to{text-shadow:0 0 35px gold,0 0 65px orange}}
-.year{font-size:clamp(90px,19vw,165px);font-weight:1000;
- background:linear-gradient(#fff8c7,#ffc02f,#bd6500);
- background-clip:text;-webkit-background-clip:text;color:transparent;
- filter:drop-shadow(0 10px 10px #000)}
-.subtitle{font-size:18px;line-height:1.8;color:#fce8b0;margin:15px}
-button{
- border:0;border-radius:30px;padding:12px 19px;margin:6px;
- font-size:14px;font-weight:bold;cursor:pointer;color:#301c00;
- background:linear-gradient(45deg,#ffc43d,#fff0a6);transition:.25s
-}
-button:hover{transform:scale(1.05);box-shadow:0 0 20px gold}
-input,select,textarea{
- padding:12px;border:1px solid #e9bd56;border-radius:12px;
- font-size:15px;background:#fffaf0;color:#222;
- width:90%;max-width:350px;margin:8px
-}
-textarea{min-height:90px;resize:vertical}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--text);background:radial-gradient(circle at 20% 10%,#25356e 0,#101a42 35%,#080d24 75%);overflow-x:hidden}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:999px;padding:12px 18px;font-weight:800;color:#17132a;background:linear-gradient(135deg,#ffe58c,#ffbd45);box-shadow:0 7px 22px #0005;transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+button.secondary{background:linear-gradient(135deg,#8ceaff,#a5a2ff)}
+button.pink{background:linear-gradient(135deg,#ff9abd,#ff6b9d)}
+button.dark{background:#26345f;color:white;border:1px solid #ffffff30}
 .hidden{display:none!important}
-section{
- width:min(1050px,94%);margin:22px auto;padding:24px 15px;
- background:rgba(12,22,53,.92);border:1px solid #b88e43;
- border-radius:22px;box-shadow:0 0 25px #0004
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.65;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.15;transform:scale(.5)}}
+.screen{position:relative;z-index:1}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:42px 18px 55px}
+.eyebrow{letter-spacing:4px;color:var(--cyan);font-size:.78rem;font-weight:900}
+.hero h1{font-size:clamp(2.7rem,10vw,6.8rem);line-height:1.02;margin:15px 0;color:var(--gold);text-shadow:0 0 12px #ffca55,0 0 38px #ff9e37;animation:glow 2.4s ease-in-out infinite alternate}
+@keyframes glow{to{text-shadow:0 0 22px #fff0a6,0 0 55px #ff9e37}}
+.hero .wish{max-width:820px;font-family:"Algerian",Algerian,"Copperplate Gothic Bold",fantasy;font-size:clamp(1.08rem,2.55vw,1.42rem);font-weight:500;letter-spacing:.025em;line-height:1.85;color:#fff4d6;margin:8px auto 18px;padding:18px 24px;border-left:3px solid #ffd76a;border-right:3px solid #ffd76a;border-radius:16px;background:linear-gradient(110deg,rgba(255,215,106,.07),rgba(114,231,255,.07),rgba(255,107,157,.06));text-shadow:0 2px 14px rgba(255,215,106,.32);box-shadow:0 0 28px rgba(255,215,106,.10),inset 0 0 24px rgba(255,255,255,.025);animation:wishShimmer 4s ease-in-out infinite alternate}
+@keyframes wishShimmer{from{border-color:#ffd76a;box-shadow:0 0 14px rgba(255,215,106,.10),inset 0 0 18px rgba(255,255,255,.02)}to{border-color:#fff0ad;box-shadow:0 0 28px rgba(255,215,106,.24),inset 0 0 24px rgba(255,255,255,.05)}}
+.motivational-quote{max-width:850px;margin:10px auto 30px;padding:17px 22px;border:1px solid #ffd76a80;border-radius:20px;background:linear-gradient(120deg,#ffffff12,#ffd76a12);box-shadow:0 0 25px #ffd76a20;animation:quoteGlow 2s infinite alternate}
+.motivational-quote p{margin:0;color:#fff;font-size:clamp(1.1rem,3.5vw,1.8rem);font-weight:850;line-height:1.45;text-shadow:0 0 12px #ffd700}
+.motivational-quote h3{margin:12px 0 0;color:var(--gold);font-size:clamp(.78rem,2vw,1rem);letter-spacing:1.5px}
+@keyframes quoteGlow{from{box-shadow:0 0 12px #ffd76a18}to{box-shadow:0 0 30px #ffd76a55}}
+.hero .hint{color:#aebbe8;font-size:.9rem;margin:18px 0 0}
+#celebrationDashboard{position:relative;z-index:1;max-width:1180px;margin:auto;padding:38px 16px 70px}
+.dash-head{text-align:center;margin-bottom:28px}
+.dash-head h2{font-size:clamp(2rem,6vw,3.4rem);color:var(--gold);margin:0 0 8px}
+.dash-head p{color:#cbd4f5;margin:0}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.feature-card{background:var(--panel);border:1px solid #ffffff22;border-radius:20px;padding:20px;text-align:left;color:white;min-height:150px;cursor:pointer;transition:.2s;backdrop-filter:blur(10px)}
+.feature-card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 12px 30px #0004}
+.feature-card .emoji{font-size:2.1rem}
+.feature-card h3{margin:10px 0 5px;font-size:1.08rem}
+.feature-card p{margin:0;color:#c1cbed;font-size:.9rem;line-height:1.45}
+.feature-card:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.panel{margin-top:24px;padding:22px;border:1px solid #ffffff2b;border-radius:22px;background:rgba(9,16,48,.88);box-shadow:0 18px 50px #0005}
+.panel h2{margin:0 0 12px;color:var(--gold)}
+.panel p{line-height:1.6;color:#dce3ff}
+.panel-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.field{width:100%;max-width:520px;padding:12px 14px;border-radius:12px;border:1px solid #ffffff40;background:#111b42;color:white;margin:6px 0 12px}
+.field::placeholder{color:#aab5d9}
+.result{margin-top:14px;padding:15px;border-radius:14px;background:#ffffff12;border:1px solid #ffffff20;line-height:1.6;white-space:pre-wrap}
+.big-emoji{font-size:clamp(3rem,12vw,6rem);text-align:center;margin:15px}
+.wheel{width:min(280px,75vw);aspect-ratio:1;border-radius:50%;margin:16px auto;background:conic-gradient(#ff6b9d 0 45deg,#ffd76a 45deg 90deg,#72e7ff 90deg 135deg,#a99bff 135deg 180deg,#ff9b65 180deg 225deg,#85e6a5 225deg 270deg,#ff83ce 270deg 315deg,#fff 315deg 360deg);border:8px solid #fff;box-shadow:0 0 25px #ffd76a66;display:grid;place-items:center;color:#10152f;font-weight:1000;font-size:1.2rem}
+.wheel span{background:#fff;padding:8px 13px;border-radius:30px}
+.photo-canvas{display:block;max-width:100%;width:520px;border-radius:16px;border:1px solid #ffffff55;background:#101a42;margin:12px 0}
+.countdown{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:18px 0}
+.timebox{min-width:75px;padding:13px 10px;border-radius:14px;background:#ffffff13;text-align:center}
+.timebox strong{display:block;font-size:1.8rem;color:var(--gold)}
+.timebox small{color:#cbd4f5}
+.footer{text-align:center;color:#9eacd8;padding:30px 12px;font-size:.85rem}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#fff;color:#17132a;padding:11px 18px;border-radius:30px;box-shadow:0 8px 25px #0008;z-index:10;display:none;max-width:90%;text-align:center}
+.confetti{position:fixed;top:-15px;z-index:8;pointer-events:none;font-size:22px;animation:fall 3.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.screen-effect{position:fixed;inset:0;pointer-events:none;z-index:7;animation:flash .7s ease-out forwards}
+@keyframes flash{0%{background:#fff9}100%{background:transparent}}
+@media(max-width:600px){
+.hero{min-height:100svh;padding:30px 15px}
+.hero .wish{padding:15px 16px;line-height:1.75;border-left-width:2px;border-right-width:2px}
+.hero h1{font-size:clamp(2.5rem,14vw,4rem)}
+.motivational-quote{padding:15px}
+.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.feature-card{padding:14px;min-height:155px}
+.feature-card .emoji{font-size:1.8rem}
+.feature-card h3{font-size:.95rem}
+.feature-card p{font-size:.8rem}
+.panel{padding:16px}
+.panel-actions button{flex:1 1 130px}
 }
-h2{color:#ffdf85;margin-bottom:14px}
-h3{color:#ffe7a7;margin:10px}
-p{line-height:1.6}
-.desc{color:#cbd5ed;margin:10px}
-.message{color:#ffe7a7;min-height:32px;margin:15px;line-height:1.6}
-#effects{position:fixed;inset:0;pointer-events:none;z-index:20}
-#celebrationDashboard{animation:appear 1s ease}
-@keyframes appear{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
-.dashboard-title{font-size:30px;color:#ffdf85;margin:15px}
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:25px auto}
-.feature{
- padding:20px 10px;border-radius:18px;
- background:linear-gradient(145deg,#1c3264,#0c1736);
- border:1px solid #c99a43;transition:.3s
-}
-.feature:hover{transform:translateY(-5px);box-shadow:0 0 20px #dba83d}
-.feature-icon{font-size:42px}
-.feature p{font-size:13px;color:#cbd5ed;margin:8px}
-.feature button{width:90%}
-.detail-panel{display:none;margin:20px auto;padding:25px 12px;
- background:#ffffff0b;border:1px solid #c99a43;border-radius:18px;max-width:750px}
-.detail-panel.active{display:block;animation:appear .5s}
-.close-btn{background:#f5d5d5;color:#521b1b}
-.result{font-size:18px;color:#ffe7a7;line-height:1.7;margin:18px auto;max-width:600px}
-.gift-area{perspective:900px;padding:25px}
-.gift{position:relative;width:135px;height:115px;margin:30px auto;cursor:pointer;animation:float 2s infinite}
-@keyframes float{50%{transform:translateY(-12px) rotateY(8deg)}}
-.gift-box{position:absolute;bottom:0;left:8px;width:120px;height:85px;background:linear-gradient(90deg,#b91d38,#ff5264,#a30e30);border:2px solid #ffcb5c}
-.gift-box:before{content:"";position:absolute;left:48px;height:100%;width:22px;background:gold}
-.gift-lid{position:absolute;top:15px;left:0;width:136px;height:28px;background:linear-gradient(#ffe18b,#d89b24);transition:.8s;transform-origin:left bottom;z-index:2}
-.gift-lid:before{content:"";position:absolute;left:55px;width:22px;height:100%;background:#c31e39}
-.gift-bow{position:absolute;top:-13px;left:45px;width:45px;height:30px;border:8px solid #ffe18b;border-radius:50%;z-index:3}
-.gift.open .gift-lid{transform:rotate(-115deg) translateY(-10px)}
-.envelope{width:190px;height:125px;background:#f5d58b;margin:25px auto;position:relative;cursor:pointer;border-radius:8px}
-.envelope:before{content:"";position:absolute;inset:0;background:#e5b95e;clip-path:polygon(0 0,50% 55%,100% 0);transition:.7s;transform-origin:top;z-index:2}
-.envelope:after{content:"";position:absolute;inset:0;background:#ffe5a6;clip-path:polygon(0 100%,50% 48%,100% 100%);z-index:3}
-.envelope.open:before{transform:rotateX(180deg)}
-.envelope span{position:absolute;z-index:4;top:42%;left:0;right:0;color:#823a14;font-size:27px}
-#photoCard{width:min(390px,95%);margin:20px auto;padding:25px 15px;color:#422800;background:linear-gradient(135deg,#fff2bd,#eebc55);border:7px double #a96d16;border-radius:14px}
-.photo-year{font-size:65px;font-weight:900;color:#a65b00}
-.photo-name{font-size:25px;font-weight:bold}
-.stars{font-size:25px;margin:10px}
-#wheel{width:min(300px,80vw);height:min(300px,80vw);border-radius:50%;border:8px solid #f6d477;margin:20px auto;background:conic-gradient(#d94c55 0 45deg,#e8a52b 45deg 90deg,#3563a7 90deg 135deg,#7b48a5 135deg 180deg,#d94c55 180deg 225deg,#e8a52b 225deg 270deg,#3563a7 270deg 315deg,#7b48a5 315deg);display:flex;align-items:center;justify-content:center;font-size:25px;box-shadow:0 0 20px gold;transition:transform 4s cubic-bezier(.15,.7,.15,1)}
-#wheel span{background:#111b39;border-radius:50%;padding:20px;border:3px solid gold}
-#fortune{font-size:75px;cursor:pointer}
-#treasure{font-size:85px;cursor:pointer;display:block;margin:20px}
-#bottle{font-size:85px;cursor:pointer;display:block;margin:20px}
-#qrImage{max-width:230px;width:80%;background:white;padding:10px;border-radius:12px}
-#artPreview{font-size:clamp(30px,8vw,65px);font-weight:900;color:#ffd65e;text-shadow:0 0 18px orange;overflow-wrap:anywhere;margin:20px}
-#quizAnswers button{display:block;width:90%;max-width:400px;margin:10px auto}
-#resolutionList{list-style:none;padding:0;max-width:500px;margin:10px auto}
-#resolutionList li{padding:9px;border-bottom:1px solid #ffffff30;text-align:left}
-#resolutionList button{float:right;padding:5px 10px}
-footer{padding:30px;color:#aaa}
+@media(max-width:370px){.feature-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<canvas id="effects"></canvas>
+<div aria-hidden="true" id="stars"></div>
 
-<!-- WELCOME SCREEN ONLY -->
-<header>
- <h1>HAPPY NEW YEAR</h1>
- <div class="year">2027</div>
- <p class="subtitle">A new beginning, a new dream and a new adventure!<br>Wishing you happiness, love and success!</p>
- <button onclick="startCelebration()" style="font-size:18px;padding:16px 30px">🎉 CELEBRATE NOW 🎉</button>
- <p style="color:#ffe6a0;margin-top:15px">✨ Click to unlock 18 amazing surprises ✨</p>
+<section class="hero screen" id="welcome">
+<div class="eyebrow">A FRESH START • A BRIGHTER TOMORROW</div>
+<h1>HAPPY NEW YEAR<br>2027</h1>
+<p class="wish">May the year ahead bring you lasting happiness, meaningful moments, good health, and the strength to turn your dreams into achievements. May every new day offer fresh hope, every challenge reveal your courage, and every success remind you of how far you can go. Wishing you and your loved ones a peaceful, prosperous, and unforgettable 2027. ❤️</p>
+<div class="motivational-quote">
+<p>“No matter how 2026 treated you, 2027 is your chance to rise stronger.”</p>
+<h3>RISE STRONGER. DREAM BIGGER. SHINE BRIGHTER. 🚀</h3>
+</div>
+<button onclick="startCelebration()">🎉 CELEBRATE NOW</button>
+<p class="hint">Tap to unlock all 18 celebration experiences ✨</p>
+</section>
+
+<main class="hidden" id="celebrationDashboard">
+<header class="dash-head">
+<div class="eyebrow">YOUR NEW YEAR PLAYGROUND</div>
+<h2>🎊 2027 Celebration Dashboard</h2>
+<p>Choose any experience below and make this year unforgettable.</p>
 </header>
 
-<!-- EVERYTHING IS INSIDE THIS DASHBOARD -->
-<main id="celebrationDashboard" class="hidden">
-<section>
- <h2 class="dashboard-title">🎊 Welcome to the Ultimate Celebration! 🎊</h2>
- <p class="desc">Choose any surprise. Enjoy every moment of 2027!</p>
- <div class="features" id="featureGrid"></div>
+<section aria-label="18 celebration features" class="feature-grid">
+<article class="feature-card" onclick="openFeature('gift')"><div class="emoji">🎁</div><h3>1. 3D Surprise Gift Box</h3><p>Open a surprise made just for you.</p></article>
+<article class="feature-card" onclick="openFeature('personal')"><div class="emoji">💌</div><h3>2. Personalized Wishes</h3><p>Create a greeting with someone's name.</p></article>
+<article class="feature-card" onclick="openFeature('love')"><div class="emoji">❤️</div><h3>3. Friendship &amp; Love Wishes</h3><p>Send a heartfelt message to someone special.</p></article>
+<article class="feature-card" onclick="openFeature('ultimate')"><div class="emoji">🎊</div><h3>4. Ultimate Celebration Mode</h3><p>Launch confetti and visual party effects.</p></article>
+<article class="feature-card" onclick="openFeature('photo')"><div class="emoji">📸</div><h3>5. New Year Photo Booth</h3><p>Create and download a 2027 photo card.</p></article>
+<article class="feature-card" onclick="openFeature('secret')"><div class="emoji">✨</div><h3>6. Secret Message Envelope</h3><p>Reveal a little message of encouragement.</p></article>
+<article class="feature-card" onclick="openFeature('spin')"><div class="emoji">🎡</div><h3>7. Lucky Spin Wheel</h3><p>Spin to discover your New Year theme.</p></article>
+<article class="feature-card" onclick="openFeature('fortune')"><div class="emoji">🥠</div><h3>8. Fortune Cookie</h3><p>Crack open a fortune for 2027.</p></article>
+<article class="feature-card" onclick="openFeature('wishgen')"><div class="emoji">🌠</div><h3>9. Wish Generator</h3><p>Generate a fresh wish for the year.</p></article>
+<article class="feature-card" onclick="openFeature('emoji')"><div class="emoji">😍</div><h3>10. Emoji Celebration</h3><p>Fill the screen with celebration emojis.</p></article>
+<article class="feature-card" onclick="openFeature('countdown')"><div class="emoji">⏰</div><h3>11. Live Countdown Clock</h3><p>Watch the countdown to 2027.</p></article>
+<article class="feature-card" onclick="openFeature('quiz')"><div class="emoji">🧠</div><h3>12. New Year Quiz</h3><p>Test your New Year knowledge.</p></article>
+<article class="feature-card" onclick="openFeature('chest')"><div class="emoji">💎</div><h3>13. Mystery Treasure Chest</h3><p>Unlock a surprise reward.</p></article>
+<article class="feature-card" onclick="openFeature('bottle')"><div class="emoji">🍾</div><h3>14. Message in a Bottle</h3><p>Discover a message from your future self.</p></article>
+<article class="feature-card" onclick="openFeature('name')"><div class="emoji">✍️</div><h3>15. Name Art Generator</h3><p>Turn a name into colourful 2027 art.</p></article>
+<article class="feature-card" onclick="openFeature('effects')"><div class="emoji">🌈</div><h3>16. Screen Effects</h3><p>Change the screen with colourful effects.</p></article>
+<article class="feature-card" onclick="openFeature('resolutions')"><div class="emoji">📖</div><h3>17. My 2027 Resolutions</h3><p>Write and save your goals on this device.</p></article>
+<article class="feature-card" onclick="openFeature('qr')"><div class="emoji">📲</div><h3>18. QR Share</h3><p>Share this website with friends.</p></article>
 </section>
 
-<!-- EXISTING SIX -->
-<section id="giftPanel" class="detail-panel">
- <h2>🎁 3D Surprise Gift</h2><p class="desc">Tap the gift to reveal your surprise!</p>
- <div class="gift-area"><div class="gift" id="gift" onclick="openGift()"><div class="gift-lid"></div><div class="gift-bow"></div><div class="gift-box"></div></div></div>
- <div id="giftMessage" class="message"></div><button onclick="openGift()">Open My Gift</button><button class="close-btn" onclick="closePanels()">Close</button>
+<section aria-live="polite" class="panel hidden" id="featurePanel">
+<h2 id="panelTitle">Choose a feature</h2>
+<div id="panelBody"></div>
+<div class="panel-actions"><button class="dark" onclick="closeFeature()">← Back to all 18 features</button></div>
 </section>
-
-<section id="wishPanel" class="detail-panel">
- <h2>💌 Personalized Wishes</h2><input id="wishName" maxlength="35" placeholder="Enter your name"><br>
- <button onclick="createWish()">Generate My Wish</button><div id="personalWish" class="result"></div>
- <button onclick="sharePersonalWish()">📲 Share My Wish</button><button class="close-btn" onclick="closePanels()">Close</button>
-</section>
-
-<section id="lovePanel" class="detail-panel">
- <h2>❤️ Friendship & Love Wishes</h2>
- <select id="wishType"><option value="friend">❤️ Friendship</option><option value="love">💕 Romantic</option><option value="family">🏡 Family</option><option value="success">🌟 Success</option></select><br>
- <button onclick="showLoveWish()">Show My Wish</button><div id="loveMessage" class="result"></div>
- <button onclick="shareLoveWish()">📲 Share</button><button class="close-btn" onclick="closePanels()">Close</button>
-</section>
-
-<section id="partyPanel" class="detail-panel">
- <h2>🎊 Ultimate Celebration Mode</h2>
- <button onclick="grandFireworks()">🎆 Grand Fireworks</button><button onclick="confettiBlast()">🎊 Confetti Blast</button>
- <button onclick="toggleMusic()" id="musicBtn">🎵 Play Music</button><div id="musicStatus" class="message">Original celebration melody</div>
- <button class="close-btn" onclick="closePanels()">Close</button>
-</section>
-
-<section id="photoPanel" class="detail-panel">
- <h2>📸 New Year Photo Booth</h2>
- <input id="photoName" maxlength="35" placeholder="Enter your name"><br>
- <input id="photoWish" maxlength="90" placeholder="Write a short wish"><br>
- <button onclick="makePhotoCard()">Create Greeting Card</button>
- <div id="photoCard" class="hidden">
-  <div class="stars">✨ 🎆 ✨</div><h2 style="color:#a65b00">HAPPY NEW YEAR</h2>
-  <div class="photo-year">2027</div><p>Best wishes from</p><div id="photoCardName" class="photo-name"></div>
-  <p id="photoCardWish"></p><div class="stars">❤️ 🎉 ❤️</div>
- </div>
- <button onclick="downloadCard()">⬇️ Download Card</button><button onclick="sharePhotoCard()">📲 Share</button><button class="close-btn" onclick="closePanels()">Close</button>
-</section>
-
-<section id="secretPanel" class="detail-panel">
- <h2>✨ Secret Message</h2><p class="desc">A special message is waiting for you!</p>
- <div class="envelope" id="envelope" onclick="openSecret()"><span>💌</span></div>
- <button onclick="openSecret()">Open Secret Letter</button><div id="secretMessage" class="result"></div>
- <button class="close-btn" onclick="closePanels()">Close</button>
-</section>
-
-<!-- 12 NEW FEATURES -->
-<section id="wheelPanel" class="detail-panel">
- <h2>🎡 Lucky Spin Wheel</h2><p class="desc">Spin to discover your 2027 surprise!</p>
- <div id="wheel"><span>SPIN!</span></div>
- <button onclick="spinWheel()" id="spinBtn">🎡 SPIN THE WHEEL</button><div id="wheelResult" class="result"></div>
- <button class="close-btn" onclick="closePanels()">Close</button>
-</section>
-
-<section id="fortunePanel" class="detail-panel">
- <h2>🥠 Fortune Cookie</h2><p class="desc">Tap the cookie to reveal your fortune!</p>
- <div id="fortune" onclick="openFortune()">🥠</div><div id="fortuneResult" class="result"></div>
- <button onclick="openFortune()">Open Another Fortune</button><button class="close-btn" onclick="closePanels()">Close</button>
-</section>
-
-<section id="generatorPanel" class="detail-panel">
- <h2>🌠 Wish Generator</h2><p class="desc">Generate a beautiful wish for your friends.</p>
- <div id="generatedWish" class="result">Your surprise wish will appear here!</div>
- <button onclick="generateWish()">✨ Generate Another Wish</button><button onclick="shareGeneratedWish()">📲 Share Wish</button>
- <button class="close-btn" onclick="closePanels()">Close</button>
-</section>
-
-<section id="emojiPanel" class="detail-panel">
- <h2>😍 Emoji Celebration</h2><p class="desc">Create a fun message with emojis.</p>
- <input id="emojiName" maxlength="25" placeholder="Enter a name (optional)">
- <div><button onclick="addEmoji('🎉')">🎉</button><button onclick="addEmoji('❤️')">❤️</button><button onclick="addEmoji('🎆')">🎆</button><button onclick="addEmoji('🥳')">🥳</button><button onclick="addEmoji('✨')">✨</button><button onclick="addEmoji('🎁')">🎁</button><button onclick="addEmoji('🥂')">🥂</button></div>
- <div id="emojiMessage" class="result">🎉 Happy New Year 2027! ❤️</div>
- <button onclick="shareEmoji()">📲 Share Message</button><button onclick="resetEmoji()">Reset</button><button class="close-btn" onclick="closePanels()">Close</button>
-</section>
-
-<section id="countdownPanel" class="detail-panel">
- <h2>⏰ Live New Year Countdown</h2><p class="desc">Time remaining until January 1, 2027!</p>
- <div id="liveCountdown" class="result" style="font-size:25px"></div>
- <button onclick="updateCountdown()">Refresh Countdown</button><button class="close-btn" onclick="closePanels()">Close</button>
-</section>
-
-<section id="quizPanel" class="detail-panel">
- <h2>🧠 New Year Quiz</h2><p class="desc">Answer five fun questions and check your score!</p>
- <div id="quizQuestion" class="result"></div><div id="quizAnswers"></div><div id="quizResult" class="message"></div>
- <button onclick="startQuiz()">🔄 Restart Quiz</button><button class="close-btn" onclick="closePanels()">Close</button>
-</section>
-
-<section id="treasurePanel" class="detail-panel">
- <h2>💎 Mystery Treasure Chest</h2><p class="desc">Open the treasure chest for a surprise!</p>
- <span id="treasure" onclick="openTreasure()">🧰</span>
- <div id="treasureResult" class="result"></div><button onclick="openTreasure()">Open Treasure</button>
- <button class="close-btn" onclick="closePanels()">Close</button>
-</section>
-
-<section id="bottlePanel" class="detail-panel">
- <h2>🍾 Message in a Bottle</h2><p class="desc">Open a bottle and discover an inspirational message.</p>
- <span id="bottle" onclick="openBottle()">🍾</span>
- <div id="bottleResult" class="result"></div><button onclick="openBottle()">Reveal Message</button>
- <button class="close-btn" onclick="closePanels()">Close</button>
-</section>
-
-<section id="namePanel" class="detail-panel">
- <h2>✍️ Name Art Generator</h2><p class="desc">Create your glowing 2027 name art.</p>
- <input id="artName" maxlength="25" placeholder="Enter your name"><br>
- <button onclick="makeNameArt()">Create Name Art</button>
- <div id="artPreview"></div><button onclick="shareNameArt()">📲 Share Name Art</button>
- <button class="close-btn" onclick="closePanels()">Close</button>
-</section>
-
-<section id="effectsPanel" class="detail-panel">
- <h2>🌈 Screen Effects</h2><p class="desc">Choose your favourite screen celebration effect.</p>
- <button onclick="setEffect('snow')">❄️ Snow</button><button onclick="setEffect('hearts')">❤️ Hearts</button>
- <button onclick="setEffect('stars')">⭐ Stars</button><button onclick="setEffect('confetti')">🎊 Confetti</button>
- <button onclick="setEffect('off')">Stop Effects</button><div id="effectStatus" class="message"></div>
- <button class="close-btn" onclick="closePanels()">Close</button>
-</section>
-
-<section id="resolutionPanel" class="detail-panel">
- <h2>📖 My 2027 Resolutions</h2><p class="desc">Write your goals. They are saved in this browser.</p>
- <input id="resolutionInput" maxlength="100" placeholder="My goal for 2027 is..."><br>
- <button onclick="addResolution()">➕ Add My Goal</button>
- <ul id="resolutionList"></ul><div id="resolutionStatus" class="message"></div>
- <button onclick="clearResolutions()">Clear All Goals</button><button class="close-btn" onclick="closePanels()">Close</button>
-</section>
-
-<section id="qrPanel" class="detail-panel">
- <h2>📲 Share With QR Code</h2><p class="desc">Let your friends scan this QR code to visit your website!</p>
- <button onclick="makeQR()">Generate My QR Code</button><br>
- <img id="qrImage" class="hidden" alt="Website QR Code">
- <p id="qrLink" class="message"></p>
- <button onclick="shareWebsite()">Share Website Link</button>
- <button class="close-btn" onclick="closePanels()">Close</button>
-</section>
-
-<section>
- <h2>❤️ Spread Happiness!</h2>
- <p class="desc">Share this New Year celebration with your friends and family.</p>
- <button onclick="shareWebsite()">📲 Share My Website</button>
- <button onclick="grandFireworks()">🎆 More Fireworks</button>
-</section>
+<div class="footer">Made with ❤️ to welcome 2027 • Keep dreaming, keep growing, keep shining.</div>
 </main>
-<footer>✨ Made with love to welcome 2027 ✨<br>Spread happiness. Share smiles. Celebrate together!</footer>
+
+<div id="toast" role="status"></div>
 
 <script>
-// FEATURE DASHBOARD
-const featureData=[
- ["🎁","3D Surprise Gift","giftPanel"],["💌","Personalized Wishes","wishPanel"],
- ["❤️","Friendship & Love","lovePanel"],["🎊","Ultimate Celebration","partyPanel"],
- ["📸","New Year Photo Booth","photoPanel"],["✨","Secret Message","secretPanel"],
- ["🎡","Lucky Spin Wheel","wheelPanel"],["🥠","Fortune Cookie","fortunePanel"],
- ["🌠","Wish Generator","generatorPanel"],["😍","Emoji Celebration","emojiPanel"],
- ["⏰","Live Countdown","countdownPanel"],["🧠","New Year Quiz","quizPanel"],
- ["💎","Mystery Treasure","treasurePanel"],["🍾","Message in a Bottle","bottlePanel"],
- ["✍️","Name Art Generator","namePanel"],["🌈","Screen Effects","effectsPanel"],
- ["📖","2027 Resolutions","resolutionPanel"],["📲","QR Code Share","qrPanel"]
+const $=id=>document.getElementById(id);
+
+const wishes=[
+"May your courage be bigger than your fears.",
+"May every small step take you closer to a big dream.",
+"May your days be full of peace, laughter and purpose.",
+"May you find new opportunities and the strength to use them.",
+"May 2027 reward your effort with beautiful progress."
 ];
-document.getElementById("featureGrid").innerHTML=featureData.map(f=>
- `<div class="feature"><div class="feature-icon">${f[0]}</div><h3>${f[1]}</h3><p>Open this special experience!</p><button onclick="openPanel('${f[2]}')">Open Feature</button></div>`
-).join("");
+
+const fortunes=[
+"A brave decision will open a new door.",
+"Your consistency will create your biggest success.",
+"A beautiful friendship will make your year brighter.",
+"A new skill will bring an unexpected opportunity.",
+"Your patience is preparing something wonderful.",
+"The best chapter of your story is still ahead."
+];
+
+const secrets=[
+"You are stronger than yesterday.",
+"Your dreams deserve your effort.",
+"One positive step can change your direction.",
+"Be proud of how far you have come.",
+"Keep going. Your future self is cheering for you."
+];
+
+const themes=[
+"Health & Happiness","Success & Growth","Love & Friendship",
+"Adventure & Discovery","Peace & Balance","Creativity & Courage",
+"Learning & New Skills","Confidence & Comebacks"
+];
+
+let countdownTimer=null,quizIndex=0,quizScore=0;
+
+function toast(msg){
+const t=$("toast");
+t.textContent=msg;
+t.style.display="block";
+clearTimeout(toast.timer);
+toast.timer=setTimeout(()=>t.style.display="none",2600);
+}
 
 function startCelebration(){
- document.getElementById("celebrationDashboard").classList.remove("hidden");
- grandFireworks();
- document.getElementById("celebrationDashboard").scrollIntoView({behavior:"smooth"});
-}
-function openPanel(id){
- closePanels();
- document.getElementById(id).classList.add("active");
- document.getElementById(id).scrollIntoView({behavior:"smooth",block:"center"});
- if(id==="countdownPanel")updateCountdown();
- if(id==="quizPanel"&&!quizStarted)startQuiz();
- if(id==="resolutionPanel")renderResolutions();
-}
-function closePanels(){
- document.querySelectorAll(".detail-panel").forEach(p=>p.classList.remove("active"));
+$("welcome").classList.add("hidden");
+$("celebrationDashboard").classList.remove("hidden");
+window.scrollTo({top:0,behavior:"smooth"});
+confetti(35);
 }
 
-// FIREWORKS
-const canvas=document.getElementById("effects"),ctx=canvas.getContext("2d");
-let particles=[],effectMode="off";
-function resize(){canvas.width=innerWidth;canvas.height=innerHeight}
-resize();addEventListener("resize",resize);
-function burst(x,y,count=90,colorMode="random"){
- for(let i=0;i<count;i++){
-  let a=Math.random()*Math.PI*2,s=Math.random()*6+2;
-  let colors={hearts:"#ff5b9d",snow:"#ffffff",stars:"#ffe77a",confetti:"random"};
-  particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:100,
-   color:colorMode==="random"?`hsl(${Math.random()*360},100%,65%)`:colors[colorMode],
-   size:Math.random()*4+2});
- }
-}
-function animate(){
- ctx.clearRect(0,0,canvas.width,canvas.height);
- if(effectMode!=="off"&&Math.random()<.12){
-  burst(Math.random()*canvas.width,Math.random()*canvas.height*.65,3,effectMode);
- }
- for(let i=particles.length-1;i>=0;i--){
-  let p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.life--;
-  ctx.globalAlpha=Math.max(0,p.life/100);ctx.fillStyle=p.color;
-  ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
-  if(p.life<=0)particles.splice(i,1);
- }
- ctx.globalAlpha=1;requestAnimationFrame(animate);
-}
-animate();
-function grandFireworks(){for(let i=0;i<12;i++)setTimeout(()=>burst(Math.random()*canvas.width,Math.random()*canvas.height*.65,110),i*250)}
-function confettiBlast(){for(let i=0;i<20;i++)setTimeout(()=>burst(Math.random()*canvas.width,Math.random()*canvas.height,45),i*90)}
-function setEffect(mode){
- effectMode=mode;
- document.getElementById("effectStatus").textContent=mode==="off"?"Screen effects stopped!":`✨ ${mode.toUpperCase()} effect activated!`;
- if(mode!=="off")burst(canvas.width/2,canvas.height/3,100,mode);
+function closeFeature(){
+$("featurePanel").classList.add("hidden");
+$("featurePanel").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 
-// GIFT
-let giftOpened=false;
-function openGift(){
- if(giftOpened)return;
- giftOpened=true;document.getElementById("gift").classList.add("open");
- const arr=["🎉 May 2027 bring unlimited happiness!","🌟 Your gift is a year full of opportunities!","❤️ May your life be filled with love!","🚀 Dream big and make 2027 amazing!","✨ May every day bring you a reason to smile!"];
- document.getElementById("giftMessage").textContent=arr[Math.floor(Math.random()*arr.length)];
- grandFireworks();
+function panel(title,html){
+$("panelTitle").textContent=title;
+$("panelBody").innerHTML=html;
+$("featurePanel").classList.remove("hidden");
+$("featurePanel").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-// PERSONAL WISHES
-let personalText="";
-function createWish(){
- let n=document.getElementById("wishName").value.trim();
- if(!n){alert("Enter your name!");return}
- personalText=`Happy New Year 2027! ${n} wishes you happiness, good health, love and success! ❤️`;
- document.getElementById("personalWish").textContent=`🎊 ${n}, may your 2027 be filled with happiness, success and unforgettable memories! ❤️`;
-}
-function sharePersonalWish(){if(!personalText)return alert("Generate your wish first!");shareText(personalText)}
+function openFeature(key){
+const views={
+gift:["🎁 3D Surprise Gift Box",`<p>Your surprise is waiting. Tap the gift to open it!</p><div class="big-emoji" id="giftBox" style="cursor:pointer" onclick="openGift()">🎁</div><div id="giftResult" class="result">A little surprise can make a big difference.</div><div class="panel-actions"><button onclick="openGift()">Open my gift</button></div>`],
 
-// FRIENDSHIP AND LOVE
-const wishes={
- friend:"❤️ True friends make every year special. May our friendship grow stronger in 2027!",
- love:"💕 Every new year is more beautiful when I have you in my life. Happy New Year!",
- family:"🏡 Wishing my wonderful family health, peace and togetherness in 2027!",
- success:"🌟 May 2027 bring you opportunities, confidence and success in everything!"
+personal:["💌 Personalized Wishes",`<p>Create a New Year wish for someone special.</p><input class="field" id="wishName" placeholder="Enter their name"><textarea class="field" id="wishExtra" rows="2" placeholder="Add your own message (optional)"></textarea><button onclick="makePersonalWish()">Create wish</button><div id="personalResult" class="result hidden"></div>`],
+
+love:["❤️ Friendship & Love Wishes",`<p>Choose a message to share with a friend or loved one.</p><select class="field" id="loveType"><option>Friendship</option><option>Love</option><option>Family</option></select><button onclick="makeLoveWish()">Get a heartfelt wish</button><div id="loveResult" class="result hidden"></div>`],
+
+ultimate:["🎊 Ultimate Celebration Mode",`<p>Turn up the celebration! Launch confetti and enjoy a party moment.</p><div class="big-emoji">🎆 🎉 🥳</div><div class="panel-actions"><button onclick="confetti(100);screenFlash()">Launch celebration</button></div>`],
+
+photo:["📸 New Year Photo Booth",`<p>Enter a name and create a downloadable greeting card.</p><input class="field" id="photoName" placeholder="Your name"><canvas id="photoCanvas" class="photo-canvas" width="900" height="520"></canvas><button onclick="drawPhoto()">Create photo card</button> <button class="secondary" onclick="downloadPhoto()">Download PNG</button>`],
+
+secret:["✨ Secret Message Envelope",`<p>A private little reminder for the year ahead. Tap to open.</p><div class="big-emoji" id="envelope" style="cursor:pointer" onclick="revealSecret()">✉️</div><div class="result" id="secretResult">Your secret message is sealed...</div><button onclick="revealSecret()">Open envelope</button>`],
+
+spin:["🎡 Lucky Spin Wheel",`<p>Spin the wheel and discover your theme for 2027.</p><div class="wheel"><span>2027</span></div><button onclick="spinWheel()">SPIN NOW</button><div class="result" id="spinResult">Your 2027 theme will appear here.</div>`],
+
+fortune:["🥠 Fortune Cookie",`<p>Take a breath, then crack open your fortune.</p><div class="big-emoji" id="cookie" style="cursor:pointer" onclick="crackCookie()">🥠</div><button onclick="crackCookie()">Crack my cookie</button><div class="result" id="fortuneResult">A little wisdom is waiting inside.</div>`],
+
+wishgen:["🌠 Wish Generator",`<p>Generate a positive wish for your new year.</p><button onclick="generateWish()">Generate my wish ✨</button><div class="result" id="wishGenResult">Your wish will appear here.</div>`],
+
+emoji:["😍 Emoji Celebration",`<p>Choose a celebration burst!</p><div class="panel-actions"><button onclick="emojiBurst('🎉')">🎉 Party</button><button onclick="emojiBurst('❤️')">❤️ Love</button><button onclick="emojiBurst('✨')">✨ Sparkle</button><button onclick="emojiBurst('🥳')">🥳 Cheers</button></div><div class="result">Tap any button to shower the screen with emojis.</div>`],
+
+countdown:["⏰ Live Countdown Clock",`<p>Countdown to January 1, 2027 (your device's local time).</p><div class="countdown" id="countdown"><div class="timebox"><strong>--</strong><small>Days</small></div><div class="timebox"><strong>--</strong><small>Hours</small></div><div class="timebox"><strong>--</strong><small>Minutes</small></div><div class="timebox"><strong>--</strong><small>Seconds</small></div></div><p id="countdownMessage"></p>`],
+
+quiz:["🧠 New Year Quiz",`<p id="quizQuestion">Let's test your New Year knowledge!</p><div id="quizOptions" class="panel-actions"></div><div class="result" id="quizResult">Your score: 0</div><button class="secondary" onclick="startQuiz()">Restart quiz</button>`],
+
+chest:["💎 Mystery Treasure Chest",`<p>Choose one chest. Your surprise is waiting!</p><div class="big-emoji" style="cursor:pointer" onclick="openChest()">🧰</div><button onclick="openChest()">Unlock treasure</button><div class="result" id="chestResult">What will you discover?</div>`],
+
+bottle:["🍾 Message in a Bottle",`<p>A note from your future self is floating your way.</p><div class="big-emoji" style="cursor:pointer" onclick="bottleMessage()">🍾</div><button onclick="bottleMessage()">Open the bottle</button><div class="result" id="bottleResult">Your future-self message is waiting.</div>`],
+
+name:["✍️ Name Art Generator",`<p>Enter a name and create colourful New Year text art.</p><input class="field" id="artName" placeholder="Enter a name"><button onclick="makeNameArt()">Create name art</button><div id="nameArt" class="result" style="font-size:clamp(1.4rem,5vw,2.8rem);font-weight:1000;text-align:center;color:#ffd76a"></div>`],
+
+effects:["🌈 Screen Effects",`<p>Pick an effect to brighten the screen.</p><div class="panel-actions"><button onclick="screenFlash()">✨ Golden flash</button><button class="pink" onclick="confetti(70)">🎊 Confetti rain</button><button class="secondary" onclick="emojiBurst('🌈')">🌈 Rainbow emojis</button></div>`],
+
+resolutions:["📖 My 2027 Resolutions",`<p>Write your goals. They are saved in this browser on this device.</p><textarea class="field" id="resolutionText" rows="5" placeholder="1. Learn something new&#10;2. Take care of my health&#10;3. Work towards my dream"></textarea><div class="panel-actions"><button onclick="saveResolutions()">Save my resolutions</button><button class="secondary" onclick="loadResolutions()">Load saved goals</button></div><div id="resolutionResult" class="result">Your goals stay in this browser after saving.</div>`],
+
+qr:["📲 QR Share",`<p>Share your published website with friends. The QR code uses your current page address.</p><div class="result" id="shareUrl"></div><div style="text-align:center"><img id="qrImage" alt="QR code for this website" style="width:220px;max-width:80%;background:white;padding:10px;border-radius:12px;margin:12px auto"></div><div class="panel-actions"><button onclick="copySiteLink()">Copy website link</button><button class="secondary" onclick="shareSite()">Share link</button></div><p><small>For GitHub Pages sharing, open this feature on your published website so the QR contains its public URL.</small></p>`]
 };
-let currentLoveWish="";
-function showLoveWish(){currentLoveWish=wishes[document.getElementById("wishType").value];document.getElementById("loveMessage").textContent=currentLoveWish}
-function shareLoveWish(){if(!currentLoveWish)return alert("Show a wish first!");shareText(currentLoveWish)}
 
-// MUSIC
-let musicOn=false,audioCtx=null,musicTimer=null,noteIndex=0;
-function toggleMusic(){
- const btn=document.getElementById("musicBtn"),status=document.getElementById("musicStatus");
- if(musicOn){clearInterval(musicTimer);musicOn=false;btn.textContent="🎵 Play Music";status.textContent="Music stopped.";return}
- const AC=window.AudioContext||window.webkitAudioContext;
- if(!AC)return alert("Audio is not supported in this browser.");
- audioCtx=audioCtx||new AC();audioCtx.resume();musicOn=true;
- btn.textContent="🔇 Stop Music";status.textContent="🎵 Celebration melody playing!";
- const notes=[523,659,784,1046,784,659,880,1046];
- function play(){
-  if(!musicOn)return;
-  let o=audioCtx.createOscillator(),g=audioCtx.createGain();
-  o.type="sine";o.frequency.value=notes[noteIndex++%notes.length];
-  g.gain.setValueAtTime(.12,audioCtx.currentTime);
-  g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.35);
-  o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.36);
- }
- play();musicTimer=setInterval(play,400);
+const v=views[key];
+panel(v[0],v[1]);
+if(key==="photo")drawPhoto();
+if(key==="countdown")startCountdown();
+if(key==="quiz")startQuiz();
+if(key==="resolutions")loadResolutions();
+if(key==="qr")setupQR();
 }
 
-// PHOTO CARD
-function makePhotoCard(){
- let n=document.getElementById("photoName").value.trim();
- if(!n)return alert("Enter your name!");
- document.getElementById("photoCardName").textContent=n;
- document.getElementById("photoCardWish").textContent=document.getElementById("photoWish").value.trim()||"Wishing everyone joy, love and success!";
- document.getElementById("photoCard").classList.remove("hidden");
-}
-function downloadCard(){
- let n=document.getElementById("photoCardName").textContent;
- if(!n)return alert("Create your card first!");
- let c=document.createElement("canvas");c.width=1000;c.height=1200;
- let g=c.getContext("2d"),gr=g.createLinearGradient(0,0,1000,1200);
- gr.addColorStop(0,"#09152f");gr.addColorStop(.5,"#273e79");gr.addColorStop(1,"#090d21");
- g.fillStyle=gr;g.fillRect(0,0,1000,1200);
- g.strokeStyle="#f6ca65";g.lineWidth=16;g.strokeRect(35,35,930,1130);
- g.textAlign="center";g.fillStyle="#ffe69b";g.font="bold 65px Arial";g.fillText("HAPPY NEW YEAR",500,260);
- g.fillStyle="#ffc23d";g.font="bold 210px Arial";g.fillText("2027",500,540);
- g.fillStyle="#fff2c9";g.font="bold 55px Arial";g.fillText("Best wishes from",500,700);
- g.fillStyle="#ffdc82";g.font="bold 70px Arial";g.fillText(n.slice(0,22),500,810);
- g.fillStyle="white";g.font="34px Arial";wrapText(g,document.getElementById("photoCardWish").textContent,500,930,820,48);
- g.fillStyle="#ffdc82";g.font="50px Arial";g.fillText("♥  JOY  ♥  LOVE  ♥",500,1090);
- let a=document.createElement("a");a.download="My-New-Year-2027-Card.png";a.href=c.toDataURL();a.click();
-}
-function wrapText(g,t,x,y,w,h){let words=t.split(" "),line="";for(let i=0;i<words.length;i++){let test=line+words[i]+" ";if(g.measureText(test).width>w&&i>0){g.fillText(line,x,y);line=words[i]+" ";y+=h}else line=test}g.fillText(line,x,y)}
-function sharePhotoCard(){let n=document.getElementById("photoCardName").textContent;if(!n)return alert("Create a card first!");shareText(`Happy New Year 2027! Best wishes from ${n}!`)}
-
-// SECRET MESSAGE
-let secretOpened=false;
-function openSecret(){
- if(secretOpened)return;secretOpened=true;
- document.getElementById("envelope").classList.add("open");
- document.getElementById("secretMessage").textContent="✨ Never stop believing in yourself. You are stronger than you think. Welcome 2027 with courage, kindness and a big smile. Your best chapter is yet to come! ❤️";
- grandFireworks();
+function openGift(){
+$("giftBox").textContent="🎉";
+$("giftResult").textContent="Your 2027 gift: courage to begin, strength to continue, and joy in every little victory. Keep shining!";
+confetti(30);
 }
 
-// 7 LUCKY WHEEL
-const wheelPrizes=["Happiness ❤️","Good Luck 🍀","Success 🌟","Love 💕","Adventure 🚀","Peace 🕊️","Wealth 💎","Friendship 🤝"];
-let wheelRotation=0,spinning=false;
+function makePersonalWish(){
+const n=$("wishName").value.trim()||"Dear friend";
+const extra=$("wishExtra").value.trim();
+const s=`Happy New Year 2027, ${n}! May your year be filled with happiness, good health, success and unforgettable memories. ${extra}`;
+$("personalResult").textContent=s;
+$("personalResult").classList.remove("hidden");
+}
+
+function makeLoveWish(){
+const t=$("loveType").value;
+const m={
+Friendship:"To my wonderful friend: thank you for being part of my story. May 2027 bring you laughter, success and countless beautiful memories. ❤️",
+Love:"May our bond grow stronger with every passing day. Wishing you a year full of care, trust and beautiful moments. ❤️",
+Family:"Wishing my family peace, good health, togetherness and endless reasons to smile throughout 2027. ❤️"
+};
+$("loveResult").textContent=m[t];
+$("loveResult").classList.remove("hidden");
+}
+
+function drawPhoto(){
+const c=$("photoCanvas");
+if(!c)return;
+const x=c.getContext("2d");
+const g=x.createLinearGradient(0,0,c.width,c.height);
+g.addColorStop(0,"#18265b");
+g.addColorStop(.55,"#5b276f");
+g.addColorStop(1,"#101a42");
+x.fillStyle=g;
+x.fillRect(0,0,c.width,c.height);
+x.textAlign="center";
+x.fillStyle="#ffd76a";
+x.font="bold 82px Arial";
+x.fillText("HAPPY NEW YEAR",450,170);
+x.fillStyle="#fff";
+x.font="bold 150px Arial";
+x.fillText("2027",450,330);
+x.fillStyle="#aeefff";
+x.font="34px Arial";
+x.fillText("Wishing you joy, courage & success",450,405);
+x.fillStyle="#fff";
+x.font="30px Arial";
+x.fillText(($("photoName")?.value||"").trim(),450,475);
+}
+
+function downloadPhoto(){
+drawPhoto();
+const a=document.createElement("a");
+a.download="Happy-New-Year-2027.png";
+a.href=$("photoCanvas").toDataURL("image/png");
+a.click();
+}
+
+function revealSecret(){
+$("envelope").textContent="💖";
+$("secretResult").textContent=secrets[Math.floor(Math.random()*secrets.length)];
+}
+
 function spinWheel(){
- if(spinning)return;spinning=true;
- let i=Math.floor(Math.random()*wheelPrizes.length);
- wheelRotation+=1440+(360/8)*i+Math.random()*30;
- document.getElementById("wheel").style.transform=`rotate(${wheelRotation}deg)`;
- document.getElementById("spinBtn").disabled=true;
- setTimeout(()=>{
-  document.getElementById("wheelResult").textContent="🎉 Your lucky surprise: "+wheelPrizes[i]+"!";
-  spinning=false;document.getElementById("spinBtn").disabled=false;
-  grandFireworks();
- },4100);
+const i=Math.floor(Math.random()*themes.length);
+$("spinResult").textContent="🎯 Your theme for 2027: "+themes[i]+"!";
+const w=document.querySelector(".wheel");
+w.animate([{transform:"rotate(0)"},{transform:"rotate(1080deg)"},{transform:"rotate(1440deg)"}],{duration:1600,easing:"ease-out"});
 }
 
-// 8 FORTUNE COOKIE
-const fortunes=["A wonderful opportunity is coming your way! 🌟","Your kindness will bring happiness to others. ❤️","Believe in yourself. Great things are ahead! 🚀","Your hard work will bring success. 🏆","A beautiful friendship will make your year special. 🤝","Keep smiling. Your best days are ahead! 😊"];
-function openFortune(){document.getElementById("fortuneResult").textContent="🥠 "+fortunes[Math.floor(Math.random()*fortunes.length)]}
-
-// 9 WISH GENERATOR
-const randomWishes=["May your dreams take flight in 2027! 🚀","May happiness find you every day! ❤️","Wishing you 365 days of success and smiles! 🌟","May your home be filled with peace and laughter! 🏡","New year, new opportunities, new achievements! 🎉","May your friendships grow stronger! 🤝"];
-let generated="";
-function generateWish(){generated="🎉 "+randomWishes[Math.floor(Math.random()*randomWishes.length)];document.getElementById("generatedWish").textContent=generated}
-function shareGeneratedWish(){if(!generated)return alert("Generate a wish first!");shareText(generated)}
-
-// 10 EMOJI BUILDER
-let emojiText="🎉 Happy New Year 2027! ❤️";
-function addEmoji(e){emojiText+=" "+e;document.getElementById("emojiMessage").textContent=emojiText}
-function resetEmoji(){emojiText="🎉 Happy New Year 2027! ❤️";document.getElementById("emojiMessage").textContent=emojiText}
-function shareEmoji(){let n=document.getElementById("emojiName").value.trim();shareText((n?n+", ":"")+emojiText)}
-
-// 11 COUNTDOWN
-function updateCountdown(){
- const target=new Date("2027-01-01T00:00:00").getTime(),now=Date.now(),d=target-now;
- let el=document.getElementById("liveCountdown");
- if(d<=0){el.textContent="🎉 HAPPY NEW YEAR 2027! 🎉";return}
- let days=Math.floor(d/86400000),hours=Math.floor(d%86400000/3600000),mins=Math.floor(d%3600000/60000),secs=Math.floor(d%60000/1000);
- el.textContent=`${days} Days\n${hours} Hours\n${mins} Minutes\n${secs} Seconds`;
+function crackCookie(){
+$("cookie").textContent="🍀";
+$("fortuneResult").textContent=fortunes[Math.floor(Math.random()*fortunes.length)];
 }
-setInterval(()=>{if(!document.getElementById("countdownPanel").classList.contains("active"))return;updateCountdown()},1000);
 
-// 12 QUIZ
-const quiz=[
- {q:"How many months are in a year?",a:["10","12","14"],c:1},
- {q:"Which month begins the new year?",a:["January","March","June"],c:0},
- {q:"How many days are in a normal year?",a:["360","365","366"],c:1},
- {q:"What do people often watch at New Year?",a:["Fireworks","Snowmen","Eclipses"],c:0},
- {q:"What is a popular New Year tradition?",a:["Making resolutions","Skipping birthdays","Changing seasons"],c:0}
+function generateWish(){
+$("wishGenResult").textContent="🌠 "+wishes[Math.floor(Math.random()*wishes.length)];
+}
+
+function confetti(n=50){
+const symbols=["🎉","✨","🎊","💛","⭐","🥳"];
+for(let i=0;i<n;i++){
+const e=document.createElement("span");
+e.className="confetti";
+e.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+e.style.left=Math.random()*100+"vw";
+e.style.animationDuration=(2+Math.random()*2)+"s";
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),4500);
+}
+}
+
+function emojiBurst(symbol){
+for(let i=0;i<22;i++){
+const e=document.createElement("span");
+e.className="confetti";
+e.textContent=symbol;
+e.style.left=Math.random()*100+"vw";
+e.style.fontSize=(18+Math.random()*25)+"px";
+e.style.animationDuration=(2+Math.random()*2)+"s";
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),4500);
+}
+}
+
+function startCountdown(){
+if(countdownTimer)clearInterval(countdownTimer);
+const target=new Date(2027,0,1,0,0,0).getTime();
+function tick(){
+const d=target-Date.now();
+if(d<=0){
+$("countdown").innerHTML="<div class='result'>🎉 Happy New Year 2027! 🎉</div>";
+$("countdownMessage").textContent="A new chapter begins. Make it wonderful!";
+clearInterval(countdownTimer);
+return;
+}
+const vals=[
+Math.floor(d/86400000),
+Math.floor(d/3600000)%24,
+Math.floor(d/60000)%60,
+Math.floor(d/1000)%60
 ];
-let quizIndex=0,quizScore=0,quizStarted=false,quizAnswered=false;
-function startQuiz(){quizIndex=0;quizScore=0;quizStarted=true;showQuizQuestion()}
-function showQuizQuestion(){
- quizAnswered=false;
- document.getElementById("quizResult").textContent="";
- if(quizIndex>=quiz.length){
-  document.getElementById("quizQuestion").textContent=`🏆 Quiz complete! Your score: ${quizScore}/${quiz.length}`;
-  document.getElementById("quizAnswers").innerHTML="🎉 Great job! Play again to improve your score.";
-  return;
- }
- let q=quiz[quizIndex];document.getElementById("quizQuestion").textContent=`Question ${quizIndex+1}/${quiz.length}: ${q.q}`;
- document.getElementById("quizAnswers").innerHTML=q.a.map((a,i)=>`<button onclick="answerQuiz(${i})">${a}</button>`).join("");
+$("countdown").innerHTML=vals.map((v,i)=>`<div class="timebox"><strong>${String(v).padStart(2,"0")}</strong><small>${["Days","Hours","Minutes","Seconds"][i]}</small></div>`).join("");
+$("countdownMessage").textContent="Every second is a chance to get ready for a fresh start.";
 }
+tick();
+countdownTimer=setInterval(tick,1000);
+}
+
+const quiz=[
+{q:"How many months are in a year?",o:["10","12","14"],a:1},
+{q:"Which date begins the new calendar year?",o:["January 1","March 1","December 1"],a:0},
+{q:"What is a common New Year tradition?",o:["Making resolutions","Skipping every goal","Turning back time"],a:0},
+{q:"Which habit helps achieve long-term goals?",o:["Consistency","Giving up quickly","Never planning"],a:0}
+];
+
+function startQuiz(){quizIndex=0;quizScore=0;showQuiz()}
+
+function showQuiz(){
+const q=quiz[quizIndex];
+if(!q){
+$("quizQuestion").textContent="Quiz complete!";
+$("quizOptions").innerHTML="";
+$("quizResult").textContent=`You scored ${quizScore} out of ${quiz.length}. ${quizScore===quiz.length?"Perfect score! 🏆":"Keep learning and keep growing! 🌟"}`;
+return;
+}
+$("quizQuestion").textContent=`Question ${quizIndex+1}/${quiz.length}: ${q.q}`;
+$("quizOptions").innerHTML=q.o.map((v,i)=>`<button class="secondary" onclick="answerQuiz(${i})">${v}</button>`).join("");
+$("quizResult").textContent=`Score: ${quizScore}`;
+}
+
 function answerQuiz(i){
- if(quizAnswered)return;quizAnswered=true;
- if(i===quiz[quizIndex].c){quizScore++;document.getElementById("quizResult").textContent="✅ Correct!";}
- else document.getElementById("quizResult").textContent="❌ Not quite! The correct answer is "+quiz[quizIndex].a[quiz[quizIndex].c]+".";
- quizIndex++;setTimeout(showQuizQuestion,1100);
+if(i===quiz[quizIndex].a){quizScore++;toast("Correct! 🎉")}
+else toast("Good try! Keep going.");
+quizIndex++;
+showQuiz();
 }
 
-// 13 TREASURE CHEST
-let treasureOpened=false;
-const treasures=["💎 You found a diamond of confidence!","🏆 Your treasure is a year of achievements!","❤️ Your treasure is endless love!","🍀 Your treasure is good luck!","🌟 Your treasure is unlimited possibilities!"];
-function openTreasure(){
- if(treasureOpened)return;
- treasureOpened=true;document.getElementById("treasure").textContent="🗝️";
- document.getElementById("treasureResult").textContent=treasures[Math.floor(Math.random()*treasures.length)];
- grandFireworks();
+function openChest(){
+$("chestResult").textContent="💎 You unlocked: A year of courage, confidence, good health and wonderful opportunities!";
+confetti(25);
 }
 
-// 14 MESSAGE IN A BOTTLE
-const bottleMessages=["You are capable of amazing things. Keep going! ❤️","Every sunrise brings a new opportunity. 🌅","Be kind, be brave and believe in your dreams. 🌟","The best is yet to come. Never give up! 🚀","Spread happiness wherever you go. 😊"];
-function openBottle(){document.getElementById("bottle").textContent="📜";document.getElementById("bottleResult").textContent=bottleMessages[Math.floor(Math.random()*bottleMessages.length)]}
+function bottleMessage(){
+$("bottleResult").textContent="Dear future me: I hope you kept believing, kept learning and kept moving forward. Remember how brave you were when you started. Keep going. — You, at the beginning of 2027.";
+}
 
-// 15 NAME ART
 function makeNameArt(){
- let n=document.getElementById("artName").value.trim();
- if(!n)return alert("Enter your name!");
- document.getElementById("artPreview").textContent="✨ "+n+" ✨ 2027";
-}
-function shareNameArt(){let n=document.getElementById("artPreview").textContent;if(!n)return alert("Create your name art first!");shareText(n+" 🎉 Happy New Year 2027!")}
-
-// 16 SCREEN EFFECTS defined above
-
-// 17 RESOLUTIONS - local browser storage
-let resolutions=[];
-try{resolutions=JSON.parse(localStorage.getItem("newYear2027Goals")||"[]")}catch(e){resolutions=[]}
-function saveResolutions(){try{localStorage.setItem("newYear2027Goals",JSON.stringify(resolutions))}catch(e){document.getElementById("resolutionStatus").textContent="Storage is unavailable in this browser."}}
-function renderResolutions(){
- let list=document.getElementById("resolutionList");
- list.innerHTML="";
- resolutions.forEach((r,i)=>{
-  let li=document.createElement("li");
-  let label=document.createElement("span");label.textContent=r;
-  let btn=document.createElement("button");btn.textContent="✖";btn.onclick=()=>{resolutions.splice(i,1);saveResolutions();renderResolutions()};
-  li.append(label,btn);list.appendChild(li);
- });
-}
-function addResolution(){
- let input=document.getElementById("resolutionInput"),v=input.value.trim();
- if(!v)return alert("Write a goal first!");
- resolutions.push(v);saveResolutions();input.value="";renderResolutions();
- document.getElementById("resolutionStatus").textContent="🌟 Your goal has been saved in this browser!";
-}
-function clearResolutions(){
- if(!confirm("Delete all your resolutions?"))return;
- resolutions=[];saveResolutions();renderResolutions();
- document.getElementById("resolutionStatus").textContent="All goals cleared.";
+const n=$("artName").value.trim()||"YOU";
+$("nameArt").textContent=`✨ ${n.toUpperCase()} ✨\n🎆 HAPPY 2027 🎆`;
+$("nameArt").style.textShadow="0 0 15px #ff6b9d,0 0 25px #72e7ff";
 }
 
-// 18 QR SHARE
-function makeQR(){
- let url=location.href;
- if(url.startsWith("file:")){
-  alert("Publish your website on GitHub Pages first. Then open the live website and generate your QR code.");
-  return;
- }
- document.getElementById("qrImage").src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data="+encodeURIComponent(url);
- document.getElementById("qrImage").classList.remove("hidden");
- document.getElementById("qrLink").textContent=url;
+function screenFlash(){
+const e=document.createElement("div");
+e.className="screen-effect";
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),800);
 }
-function shareWebsite(){shareText("🎉 Happy New Year 2027! Visit my celebration website: "+location.href)}
 
-// SHARING
-async function shareText(text){
- if(navigator.share){
-  try{await navigator.share({title:"Happy New Year 2027",text})}catch(e){}
- }else{
-  try{await navigator.clipboard.writeText(text);alert("Message copied! Paste it into WhatsApp or another app.")}
-  catch(e){prompt("Copy your message:",text)}
- }
+function saveResolutions(){
+const v=$("resolutionText").value.trim();
+if(!v){toast("Write at least one goal first.");return}
+try{
+localStorage.setItem("newyear2027-resolutions",v);
+$("resolutionResult").textContent="✅ Your resolutions are saved in this browser on this device.";
+}catch(e){
+$("resolutionResult").textContent="Your browser did not allow local saving. You can copy your goals to keep them.";
 }
+}
+
+function loadResolutions(){
+const t=$("resolutionText");
+if(!t)return;
+try{
+const v=localStorage.getItem("newyear2027-resolutions");
+if(v){
+t.value=v;
+$("resolutionResult").textContent="Your saved resolutions are loaded.";
+}
+}catch(e){}
+}
+
+function setupQR(){
+const url=location.href;
+$("shareUrl").textContent=url;
+$("qrImage").src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data="+encodeURIComponent(url);
+}
+
+async function copySiteLink(){
+try{
+await navigator.clipboard.writeText(location.href);
+toast("Website link copied!");
+}catch(e){
+toast("Copy not available. Select and copy the link shown above.");
+}
+}
+
+async function shareSite(){
+if(navigator.share){
+try{
+await navigator.share({title:"Happy New Year 2027",text:"Celebrate 2027 with me!",url:location.href});
+}catch(e){}
+}else copySiteLink();
+}
+
+(function makeStars(){
+const s=$("stars");
+for(let i=0;i<75;i++){
+const e=document.createElement("i");
+e.className="star";
+e.style.left=Math.random()*100+"%";
+e.style.top=Math.random()*100+"%";
+e.style.animationDelay=Math.random()*2+"s";
+s.appendChild(e);
+}
+})();
 </script>
 </body>
 </html>
